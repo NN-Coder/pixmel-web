@@ -108,8 +108,6 @@ pixmel-web/
 
 - Looking for the native desktop edition? Check out **[pixmel](https://github.com/NN-Coder/pixmel)** (Python + `customtkinter` + `sounddevice`).
 
----
+## License
 
-<div align="center">
-  Built by <a href="https://github.com/NN-Coder">NN-Coder</a> · © 2026 Pixmel
-</div>
+Copyright (c) 2026 Pixmel. All rights reserved. See [LICENSE](LICENSE) for details.
