@@ -1,0 +1,22 @@
+{
+  "name": "Pixmel — Image to Music",
+  "short_name": "Pixmel",
+  "description": "Transform any image into playable Piano Roll pixel art in your browser with live Web Audio synthesis and MP3, MP4, MIDI, OGG, and WAV export.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#181a1f",
+  "theme_color": "#181a1f",
+  "icons": [
+    {
+      "src": "./assets/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/logo.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

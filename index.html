@@ -3,16 +3,98 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pixmel | Image to Music</title>
+    <title>Pixmel | Image to Music — Free Piano Roll &amp; MIDI Generator</title>
+    <link rel="canonical" href="https://pixmel.vercel.app/" />
     <link rel="icon" type="image/png" href="./assets/favicon.png" />
     <link rel="apple-touch-icon" href="./assets/logo.png" />
+    <link rel="manifest" href="./site.webmanifest" />
     <meta
       name="description"
-      content="Turn any image into playable Piano Roll music with live sound and FL Studio-ready multi-channel MIDI export."
+      content="Pixmel is a free browser-based image to music tool. Turn any PNG, JPG, WEBP, or GIF into playable Piano Roll pixel art with live Web Audio synthesis, background removal, scale quantization, and MP3, MP4, MIDI, OGG, and WAV export — 100% client-side."
     />
+    <meta
+      name="keywords"
+      content="image to music, image to MIDI, piano roll pixel art, FL Studio MIDI generator, pixel art music, convert image to audio, online MIDI converter, Web Audio synthesizer, Pixmel"
+    />
+    <meta name="author" content="NN-Coder" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#181a1f" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pixmel" />
+    <meta property="og:url" content="https://pixmel.vercel.app/" />
+    <meta property="og:title" content="Pixmel | Image to Music — Free Piano Roll &amp; MIDI Generator" />
+    <meta
+      property="og:description"
+      content="Transform any image into playable Piano Roll pixel art right in your browser. Live synthesis, background removal, FL Studio 16-color channels, and MP3/MP4/MIDI/OGG/WAV export."
+    />
+    <meta property="og:image" content="https://pixmel.vercel.app/assets/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pixmel logo alongside example image-to-piano-roll pixel art" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pixmel | Image to Music — Free Piano Roll &amp; MIDI Generator" />
+    <meta
+      name="twitter:description"
+      content="Turn any image into playable Piano Roll pixel art with live Web Audio playback and MP3, MP4, MIDI, OGG, and WAV export."
+    />
+    <meta name="twitter:image" content="https://pixmel.vercel.app/assets/og-image.png" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Pixmel",
+        "alternateName": "Pixmel Web",
+        "url": "https://pixmel.vercel.app/",
+        "description": "Free browser-based tool that transforms PNG, JPG, WEBP, and GIF images into playable multi-channel Piano Roll pixel art with live Web Audio synthesis and MP3, MP4, MIDI, OGG, and WAV export.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and Web Audio API",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Convert PNG, JPG, WEBP, and GIF images into Piano Roll pixel art",
+          "Real-time polyphonic Web Audio synthesis (Pluck/Bell, Sine, Triangle)",
+          "Background removal with Sobel and Canny edge detection and Fill Shape mode",
+          "Scale quantization and FL Studio 16-color MIDI channel mapping",
+          "Export to MP3, MP4 (static or animated with playhead), MIDI, OGG, and WAV"
+        ],
+        "image": "https://pixmel.vercel.app/assets/og-image.png",
+        "author": {
+          "@type": "Person",
+          "name": "NN-Coder",
+          "url": "https://github.com/NN-Coder"
+        },
+        "sameAs": [
+          "https://github.com/NN-Coder/pixmel-web",
+          "https://github.com/NN-Coder/pixmel"
+        ]
+      }
+    </script>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <noscript>
+      <main style="max-width: 640px; margin: 48px auto; padding: 24px; color: #e6e9ef; font-family: sans-serif;">
+        <h1>Pixmel | Image to Music</h1>
+        <p>
+          Pixmel is a free, client-side web app that turns any PNG, JPG, WEBP, or GIF
+          image into playable Piano Roll pixel art with live Web Audio playback,
+          background removal, scale quantization, FL Studio 16-color channels, and
+          MP3, MP4, MIDI, OGG, and WAV export. Please enable JavaScript to use Pixmel.
+        </p>
+      </main>
+    </noscript>
     <div class="app-shell">
       <header class="toolbar">
         <div class="brand">
