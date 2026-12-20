@@ -23,10 +23,21 @@
 
 Below is an example input image converted with Pixmel's **default settings** plus **Remove Background** and **Fill Shape** enabled (`64 × 48` grid, `140 BPM`, `Chromatic`, `Pluck/Bell`).
 
-| Example Image | Resulting Melody (`.mp4`) |
-| :---: | :---: |
-| <img src="./assets/demo-image.png" alt="Example faceted diamond image on a white background" width="320" /> | 
-| https://github.com/user-attachments/assets/2d09014a-072a-4d2b-b0af-8abddc532386 |
+<div align="center">
+
+### Example Image
+
+<img src="./assets/demo-image.png" alt="Example faceted diamond image on a white background" width="320" />
+
+<br />
+
+### ↓
+
+### Resulting Melody (`.mp4`)
+
+</div>
+
+https://github.com/user-attachments/assets/2d09014a-072a-4d2b-b0af-8abddc532386
 
 ## Features
 
