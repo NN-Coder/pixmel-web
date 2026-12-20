@@ -25,7 +25,7 @@ Below is an example input image converted with Pixmel's **default settings** plu
 
 | Example Image | Resulting Melody (`.mp4`) |
 | :---: | :---: |
-| <img src="./assets/demo-image.png" alt="Example faceted diamond image on a white background" width="320" /> | <video src="./assets/demo.mp4" controls width="420"></video><br /><sub>If your viewer doesn't play inline video, <a href="./assets/demo.mp4">open <code>assets/demo.mp4</code></a>.</sub> |
+| <img src="./assets/demo-image.png" alt="Example faceted diamond image on a white background" width="320" /> | <video src="https://github.com/NN-Coder/pixmel-web/raw/main/assets/demo.mp4" controls width="420"></video><br /><sub>If your viewer doesn't play inline video, <a href="./assets/demo.mp4">open <code>assets/demo.mp4</code></a>.</sub> |
 
 ## Features
 
