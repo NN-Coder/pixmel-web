@@ -27,7 +27,7 @@ Below is an example input image converted with Pixmel's **default settings** plu
 
 ### Example Image
 
-<img src="./assets/demo-image.png" alt="Example faceted diamond image on a white background" width="320" />
+<img src="./assets/demo-photo.png" alt="Example faceted diamond image on a white background" width="320" />
 
 <br />
 
