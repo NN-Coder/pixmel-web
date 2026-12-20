@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixmel | Image to Music</title>
+    <link rel="icon" type="image/png" href="./assets/favicon.png" />
+    <link rel="apple-touch-icon" href="./assets/logo.png" />
+    <meta
+      name="description"
+      content="Turn any image into playable Piano Roll music with live sound and FL Studio-ready multi-channel MIDI export."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="toolbar">
+        <div class="brand">
+          <img
+            src="./assets/logo.png"
+            alt="Pixmel logo"
+            class="brand-logo"
+            width="30"
+            height="30"
+          />
+          <div>
+            <h1>Pixmel</h1>
+            <span class="subtitle">Image → Piano Roll Pixel Art</span>
+          </div>
+        </div>
+
+        <div class="toolbar-actions">
+          <input
+            id="fileInput"
+            type="file"
+            accept="image/png,image/jpeg,image/webp,image/gif"
+            hidden
+          />
+          <button
+            id="loadBtn"
+            class="icon-btn icon-btn-primary"
+            type="button"
+            title="Load image"
+            aria-label="Load image"
+          >
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="10" y1="4" x2="10" y2="16" />
+              <line x1="4" y1="10" x2="16" y2="10" />
+            </svg>
+          </button>
+          <button
+            id="exportBtn"
+            class="icon-btn icon-btn-secondary"
+            type="button"
+            title="Export"
+            aria-label="Export file"
+            disabled
+          >
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="10" y1="3.5" x2="10" y2="12.5" />
+              <polyline points="6 9 10 13 14 9" />
+              <path d="M4 14.5v1.2A1.3 1.3 0 0 0 5.3 17h9.4a1.3 1.3 0 0 0 1.3-1.3v-1.2" />
+            </svg>
+          </button>
+          <button
+            id="settingsBtn"
+            class="icon-btn icon-btn-ghost"
+            type="button"
+            title="Settings"
+            aria-label="Settings"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="sidebar">
+          <section class="panel preview-panel">
+            <div class="preview-box" id="previewBox">
+              <canvas id="previewCanvas" width="128" height="96"></canvas>
+              <span id="previewPlaceholder" class="preview-placeholder">
+                No image loaded
+              </span>
+            </div>
+            <div class="meta-row">
+              <span id="fileName" class="file-name">—</span>
+              <span id="noteStats" class="stats-pill">0 notes</span>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="section-title">Grid &amp; Tempo</div>
+
+            <label class="control">
+              <div class="control-head">
+                <span>Length (Steps)</span>
+                <strong id="gridWidthVal">64</strong>
+              </div>
+              <input id="gridWidth" type="range" min="16" max="128" step="4" value="64" />
+            </label>
+
+            <label class="control">
+              <div class="control-head">
+                <span>Height (Notes)</span>
+                <strong id="gridHeightVal">48</strong>
+              </div>
+              <input id="gridHeight" type="range" min="12" max="72" step="1" value="48" />
+            </label>
+
+            <label class="control">
+              <div class="control-head">
+                <span>Tempo (BPM)</span>
+                <strong id="bpmVal">140</strong>
+              </div>
+              <input id="bpm" type="range" min="40" max="240" step="1" value="140" />
+            </label>
+          </section>
+
+          <section class="panel">
+            <div class="section-title">Cleanup</div>
+
+            <div id="sobelThresholdGroup">
+              <label class="control">
+                <div class="control-head">
+                  <span id="thresholdLabel">Brightness Cutoff</span>
+                  <strong id="thresholdVal">40</strong>
+                </div>
+                <input id="threshold" type="range" min="0" max="255" step="1" value="40" />
+              </label>
+            </div>
+
+            <div id="cannyThresholdGroup" class="slider-group" hidden>
+              <label class="control">
+                <div class="control-head">
+                  <span>Canny Low</span>
+                  <strong id="cannyLowVal">60</strong>
+                </div>
+                <input id="cannyLow" type="range" min="0" max="254" step="1" value="60" />
+              </label>
+              <label class="control">
+                <div class="control-head">
+                  <span>Canny High</span>
+                  <strong id="cannyHighVal">160</strong>
+                </div>
+                <input id="cannyHigh" type="range" min="1" max="255" step="1" value="160" />
+              </label>
+            </div>
+
+            <label class="toggle">
+              <input id="edgeDetection" type="checkbox" />
+              <span>Remove Background</span>
+            </label>
+            <div class="edge-suboptions" id="edgeSuboptions">
+              <label class="toggle sub-toggle">
+                <input id="edgeKeepInterior" type="checkbox" />
+                <span>Fill Shape</span>
+              </label>
+            </div>
+
+            <label class="toggle">
+              <input id="useVelocity" type="checkbox" checked />
+              <span>Brightness → Volume</span>
+            </label>
+
+            <label class="toggle">
+              <input id="mergeRuns" type="checkbox" checked />
+              <span>Connect Notes</span>
+            </label>
+
+            <label class="toggle">
+              <input id="colorQuantize" type="checkbox" checked />
+              <span>Color Channels</span>
+            </label>
+          </section>
+
+          <section class="panel">
+            <div class="section-title">Sound &amp; Scale</div>
+
+            <div class="grid-2">
+              <label class="field">
+                <span>Scale</span>
+                <select id="scale"></select>
+              </label>
+              <label class="field">
+                <span>Root</span>
+                <select id="rootNote"></select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Sound</span>
+              <select id="waveform"></select>
+            </label>
+
+            <label class="toggle">
+              <input id="loopPlayback" type="checkbox" checked />
+              <span>Loop</span>
+            </label>
+
+            <button id="resetBtn" class="btn btn-secondary full-width" type="button">
+              Reset Defaults
+            </button>
+          </section>
+
+          <footer class="sidebar-footer">
+            <a
+              class="github-link"
+              href="https://github.com/NN-Coder/pixmel-web"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <div class="built-by">Built by NN-Coder</div>
+          </footer>
+        </aside>
+
+        <main class="roll-area" id="dropZone">
+          <div class="roll-scroll" id="rollScroll">
+            <div class="roll-inner" id="rollInner">
+              <canvas id="pianoKeysCanvas" class="piano-keys-sticky"></canvas>
+              <canvas id="pianoRollCanvas"></canvas>
+            </div>
+          </div>
+
+          <div class="floating-pill transport-controls" aria-label="Playback controls">
+            <button
+              id="startBtn"
+              class="pill-btn"
+              type="button"
+              title="Jump to start"
+              aria-label="Jump to start"
+              disabled
+            >
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <rect x="4" y="4.5" width="2.2" height="11" rx="0.8" />
+                <path d="M15.2 5.1c0-.6-.66-.97-1.17-.65L7.1 8.85a1.35 1.35 0 0 0 0 2.3l6.93 4.4c.51.32 1.17-.05 1.17-.65V5.1Z" />
+              </svg>
+            </button>
+            <button
+              id="playPauseBtn"
+              class="pill-btn pill-btn-main"
+              type="button"
+              title="Play / Pause"
+              aria-label="Play"
+              disabled
+            >
+              <svg id="playIcon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M6 4.6c0-.62.67-1 1.2-.67l8.6 5.4a.8.8 0 0 1 0 1.34l-8.6 5.4A.78.78 0 0 1 6 15.4V4.6Z" />
+              </svg>
+              <svg id="pauseIcon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <rect x="5" y="4" width="3.6" height="12" rx="1" />
+                <rect x="11.4" y="4" width="3.6" height="12" rx="1" />
+              </svg>
+            </button>
+            <button
+              id="endBtn"
+              class="pill-btn"
+              type="button"
+              title="Jump to end"
+              aria-label="Jump to end"
+              disabled
+            >
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <rect x="13.8" y="4.5" width="2.2" height="11" rx="0.8" />
+                <path d="M4.8 5.1c0-.6.66-.97 1.17-.65l6.93 4.4a1.35 1.35 0 0 1 0 2.3l-6.93 4.4c-.51.32-1.17-.05-1.17-.65V5.1Z" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="zoom-stack">
+            <div class="floating-pill zoom-controls" aria-label="Piano roll zoom controls">
+              <button
+                id="zoomOutBtn"
+                class="pill-btn"
+                type="button"
+                title="Zoom out"
+                aria-label="Zoom out"
+              >
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="8.5" cy="8.5" r="5.5" />
+                  <line x1="12.6" y1="12.6" x2="17" y2="17" />
+                  <line x1="6" y1="8.5" x2="11" y2="8.5" />
+                </svg>
+              </button>
+              <span id="zoomReadout" class="zoom-readout">100%</span>
+              <button
+                id="zoomInBtn"
+                class="pill-btn"
+                type="button"
+                title="Zoom in"
+                aria-label="Zoom in"
+              >
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="8.5" cy="8.5" r="5.5" />
+                  <line x1="12.6" y1="12.6" x2="17" y2="17" />
+                  <line x1="6" y1="8.5" x2="11" y2="8.5" />
+                  <line x1="8.5" y1="6" x2="8.5" y2="11" />
+                </svg>
+              </button>
+            </div>
+            <div class="copyright-note">© 2026 Pixmel</div>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            <div class="empty-card">
+              <h2>Drop an image to hear it</h2>
+              <p>
+                Add a <strong>PNG</strong>, <strong>JPG</strong>, or <strong>WEBP</strong>
+                image to turn its pixels into playable notes you can export to FL Studio.
+              </p>
+              <div class="empty-actions">
+                <button id="emptyLoadBtn" class="btn btn-primary" type="button">
+                  Choose Image
+                </button>
+                <button id="demoBtn" class="btn btn-secondary" type="button">
+                  Try Demo Art
+                </button>
+              </div>
+              <p class="shortcut-hint">Tip: Press <kbd>Space</kbd> to play or pause.</p>
+            </div>
+          </div>
+
+          <div class="drop-overlay" id="dropOverlay">
+            <span>Drop image to convert</span>
+          </div>
+
+          <div class="tooltip" id="tooltip" hidden></div>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="loadModal" hidden>
+      <div class="modal modal-load" role="dialog" aria-modal="true" aria-labelledby="loadModalTitle">
+        <div class="modal-head">
+          <h2 id="loadModalTitle">Add an image</h2>
+          <button id="loadCloseBtn" class="modal-close" type="button" aria-label="Close">×</button>
+        </div>
+
+        <div class="modal-dropzone" id="modalDropzone" tabindex="0" role="button" aria-label="Drop an image here or click to browse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2.5" />
+            <circle cx="8.5" cy="9.5" r="1.5" />
+            <path d="M21 15l-4.5-4.5L7 20" />
+          </svg>
+          <strong>Drop an image here</strong>
+          <span class="modal-drop-sub">Click to browse files or press <kbd>Cmd/Ctrl+V</kbd> to paste</span>
+          <span class="modal-drop-types">PNG · JPG · WEBP · GIF</span>
+        </div>
+
+        <p id="loadError" class="modal-error" hidden></p>
+
+        <div class="modal-actions">
+          <button id="pasteImageBtn" class="btn btn-secondary" type="button">
+            Paste Image
+          </button>
+          <div class="modal-actions-right">
+            <button id="loadCancelBtn" class="btn btn-ghost" type="button">
+              Cancel
+            </button>
+            <button id="loadBrowseBtn" class="btn btn-primary" type="button">
+              Browse…
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="exportModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+        <div class="modal-head">
+          <h2 id="exportModalTitle">Export</h2>
+          <button id="exportCloseBtn" class="modal-close" type="button" aria-label="Close">×</button>
+        </div>
+
+        <label class="field">
+          <span>File name</span>
+          <input id="exportFilename" class="text-input" type="text" value="pixmel" autocomplete="off" spellcheck="false" />
+        </label>
+
+        <label class="field">
+          <span>Format</span>
+          <select id="exportFormat">
+            <option value="mp3" selected>MP3 Audio (.mp3)</option>
+            <option value="mp4">MP4 Video (.mp4)</option>
+            <option value="mid">MIDI File (.mid)</option>
+            <option value="ogg">OGG Audio (.ogg)</option>
+            <option value="wav">WAV Audio (.wav)</option>
+          </select>
+        </label>
+
+        <label class="field" id="exportVideoImageField" hidden>
+          <span>Video Visual</span>
+          <select id="exportVideoImage">
+            <option value="logo" selected>Pixmel Logo</option>
+            <option value="original">Original Image</option>
+            <option value="pixel-static">Pixel Art (Static)</option>
+            <option value="pixel-animated">Pixel Art + Playhead (Animated)</option>
+          </select>
+        </label>
+
+        <p id="exportHint" class="modal-help"></p>
+        <p id="exportError" class="modal-error" hidden></p>
+
+        <div class="modal-actions">
+          <span class="modal-meta" id="exportMeta"></span>
+          <div class="modal-actions-right">
+            <button id="exportCancelBtn" class="btn btn-ghost" type="button">
+              Cancel
+            </button>
+            <button id="exportConfirmBtn" class="btn btn-primary" type="button">
+              Download
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="settingsModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <h2 id="settingsTitle">Settings</h2>
+
+        <label class="field">
+          <span>Background Removal Style</span>
+          <select id="edgeMethod"></select>
+        </label>
+        <p class="modal-help">
+          Switch between the default single-slider style and the two-slider Canny
+          style. Sliders update directly in the sidebar.
+        </p>
+
+        <div class="modal-actions">
+          <button id="settingsResetBtn" class="btn btn-secondary" type="button">
+            Reset All Defaults
+          </button>
+          <div class="modal-actions-right">
+            <button id="settingsCancelBtn" class="btn btn-ghost" type="button">
+              Cancel
+            </button>
+            <button id="settingsApplyBtn" class="btn btn-primary" type="button">
+              Apply
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
